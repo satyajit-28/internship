@@ -170,6 +170,7 @@ Postman collection committed to the project repository.
 -   **Postman:** A tool used to send API requests and test responses.
 
 
+
  @api_view, Response, status codes, generic views (ListCreateAPIView, RetrieveUpdateDestroyAPIView), browsable API, request parsing.
 Build: REST endpoints for books: list, create, retrieve, update, delete.
 Practice: Use Postman to test all 5 operations and record results.
