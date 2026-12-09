@@ -13,9 +13,12 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 from datetime import timedelta
 
+import os
+from dotenv import load_dotenv
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+load_dotenv(BASE_DIR / ".env", override=True)
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -42,7 +45,7 @@ INSTALLED_APPS = [
     "django_filters",
     "rest_framework_simplejwt",
     "appointments.apps.AppointmentsConfig",
-    "accounts",
+    "accounts.apps.AccountsConfig",
 ]
 
 AUTH_USER_MODEL = "accounts.CustomUser"
@@ -102,8 +105,6 @@ CACHES = {
 }
 
 
-import os
-
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
@@ -141,23 +142,14 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# Gmail SMTP Configuration
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "").replace(" ", "").strip()
 
-EMAIL_HOST = "sandbox.smtp.mailtrap.io"
-EMAIL_PORT = 2525
-
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
 EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
 
-EMAIL_HOST_USER = "YOUR_MAILTRAP_USERNAME"
-EMAIL_HOST_PASSWORD = "YOUR_MAILTRAP_PASSWORD"
-
-DEFAULT_FROM_EMAIL = "Hospital Appointment <noreply@example.com>"
-
-SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
-    "AUTH_HEADER_TYPES": ("Bearer",),
-}
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

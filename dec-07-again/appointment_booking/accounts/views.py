@@ -50,11 +50,13 @@ class RegisterView(APIView):
 
             try:
                 generate_and_send_otp(user)
-            except Exception:
+            except Exception as e:
+                print("EMAIL ERROR:", repr(e))
+
                 user.delete()
+
                 return Response(
-                    {"error": "Unable to send verification email."},
-                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    {"error": str(e)}, status=status.HTTP_503_SERVICE_UNAVAILABLE
                 )
 
             return Response(

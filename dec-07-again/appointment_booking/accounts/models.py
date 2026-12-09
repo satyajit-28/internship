@@ -40,6 +40,7 @@ class CustomUser(AbstractUser):
     email = models.EmailField(unique=True)
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.PATIENT)
     is_verified = models.BooleanField(default=False)
+    welcome_email_sent = models.BooleanField(default=False)
     objects = CustomUserManager()
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
