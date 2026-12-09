@@ -5,6 +5,14 @@
 
 ## What is postgreSQL?
  - open source
- - RDBMS
- - stores data in form of row and columns
- - 
+ - 40 years of active development
+ - Object relational database (ORDBMS)
+ - reliable, robust
+ 
+ ## Why we need PostgreSQL when SQLite already works?
+| SQLite                | PostgreSQL |
+|----------             |----------|
+| Lightweight db                | Full db server     |
+| stores data in file           | runs as a database service                         | 
+| good for small applications | suitable for larger applications and concurrent workloads
+|
